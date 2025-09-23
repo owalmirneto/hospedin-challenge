@@ -10,7 +10,7 @@ ActiveRecord::Base.transaction do
 
   puts "* Create plans"
   Plan.create!(name: "Jade", rooms: 10, price_cents: 5990)
-  Plan.create!(name: "Rubi", rooms: 20, price_cents: 7990)
+  rubi = Plan.create!(name: "Rubi", rooms: 20, price_cents: 7990)
   Plan.create!(name: "Safira", rooms: 30, price_cents: 9990)
   Plan.create!(name: "Esmeralda", rooms: 50, price_cents: 13990)
   Plan.create!(name: "Pérola", rooms: 80, price_cents: 19990)
@@ -18,11 +18,19 @@ ActiveRecord::Base.transaction do
   Plan.create!(name: "Opala", rooms: 130, price_cents: 27990)
   Plan.create!(name: "Turquesa", rooms: 150, price_cents: 31990)
   Plan.create!(name: "Topázio", rooms: 200, price_cents: 39990)
-  Plan.create!(name: "Modulo Plus", extra: true, price_cents: 3990)
-  Plan.create!(name: "Modulo Financeiro", extra: true, price_cents: 2990)
+  plus = Plan.create!(name: "Modulo Plus", extra: true, price_cents: 3990)
+  financeiro = Plan.create!(name: "Modulo Financeiro", extra: true, price_cents: 2990)
 
   puts "* Create customers"
-  Customer.create!(name: "Walmir Neto", email_address: "walmir@walmir.dev")
+  walmir = Customer.create!(name: "Walmir Neto", email_address: "walmir@walmir.dev")
+  walmir.invoices.pending.create!(
+      items_attributes: [
+      { itemable: rubi, price_cents: rubi.price_cents },
+      { itemable: plus, price_cents: plus.price_cents },
+      { itemable: financeiro, price_cents: financeiro.price_cents }
+    ]
+  )
+
   Customer.create!(name: "Pedro Meneghetti", email_address: "pedro.meneghetti@hospedin.com")
 
   puts "✅ Seed finished successfully"

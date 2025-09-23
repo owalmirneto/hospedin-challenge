@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_23_124821) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_23_142207) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -22,10 +22,43 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_23_124821) do
     t.index ["email_address"], name: "index_customers_on_email_address", unique: true
   end
 
+  create_table "invoice_items", force: :cascade do |t|
+    t.bigint "invoice_id", null: false
+    t.string "itemable_type", null: false
+    t.bigint "itemable_id", null: false
+    t.integer "price_cents", default: 0
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["invoice_id"], name: "index_invoice_items_on_invoice_id"
+    t.index ["itemable_type", "itemable_id"], name: "index_invoice_items_on_itemable"
+  end
+
+  create_table "invoices", force: :cascade do |t|
+    t.bigint "customer_id", null: false
+    t.integer "status"
+    t.date "due_date"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["customer_id"], name: "index_invoices_on_customer_id"
+  end
+
+  create_table "plans", force: :cascade do |t|
+    t.string "name", null: false
+    t.integer "rooms"
+    t.integer "price_cents", null: false
+    t.integer "trial_period_days", default: 7, null: false
+    t.boolean "extra", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "products", force: :cascade do |t|
     t.integer "kind"
     t.string "name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
+
+  add_foreign_key "invoice_items", "invoices"
+  add_foreign_key "invoices", "customers"
 end
