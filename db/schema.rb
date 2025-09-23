@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_23_150911) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_23_152500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -54,6 +54,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_23_150911) do
     t.index ["invoice_id"], name: "index_payments_on_invoice_id"
   end
 
+  create_table "plan_products", force: :cascade do |t|
+    t.bigint "plan_id", null: false
+    t.bigint "product_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["plan_id", "product_id"], name: "index_plan_products_on_plan_id_and_product_id", unique: true
+    t.index ["plan_id"], name: "index_plan_products_on_plan_id"
+    t.index ["product_id"], name: "index_plan_products_on_product_id"
+  end
+
   create_table "plans", force: :cascade do |t|
     t.string "name", null: false
     t.integer "rooms"
@@ -74,4 +84,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_23_150911) do
   add_foreign_key "invoice_items", "invoices"
   add_foreign_key "invoices", "customers"
   add_foreign_key "payments", "invoices"
+  add_foreign_key "plan_products", "plans"
+  add_foreign_key "plan_products", "products"
 end

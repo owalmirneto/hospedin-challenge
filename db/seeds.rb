@@ -4,9 +4,9 @@ ActiveRecord::Base.transaction do
   puts "🚀 Seed started..."
 
   puts "* Create products"
-  Product.pms.create!(name: "Sistema Hoteleiro")
-  Product.motor.create!(name: "Motor de Reservas")
-  Product.channel.create!(name: "Gestor de Canais")
+  pms = Product.pms.create!(name: "Sistema Hoteleiro")
+  motor = Product.motor.create!(name: "Motor de Reservas")
+  channel = Product.channel.create!(name: "Gestor de Canais")
 
   puts "* Create plans"
   Plan.create!(name: "Jade", rooms: 10, price_cents: 5990)
@@ -20,6 +20,13 @@ ActiveRecord::Base.transaction do
   Plan.create!(name: "Topázio", rooms: 200, price_cents: 39990)
   plus = Plan.create!(name: "Modulo Plus", extra: true, price_cents: 3990)
   financeiro = Plan.create!(name: "Modulo Financeiro", extra: true, price_cents: 2990)
+
+  puts "* Relate products and plans"
+  Plan.where(extra: false).find_each do |plan|
+    PlanProduct.create!(plan:, product: pms)
+    PlanProduct.create!(plan:, product: motor)
+    PlanProduct.create!(plan:, product: channel)
+  end
 
   puts "* Create customers"
   walmir = Customer.create!(name: "Walmir Neto", email_address: "walmir@walmir.dev")
