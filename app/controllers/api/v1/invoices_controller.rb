@@ -1,6 +1,6 @@
 class Api::V1::InvoicesController < ApplicationController
   def create
-    ucase = Payments::CreateByInvoiceFlow.call(adapter: Asaas::ProcessPayment, id: params[:id])
+    ucase = Payments::CreateByInvoiceFlow.call(adapter:, id: params[:id])
 
     if ucase.success?
       render json: ucase.invoice, status: :ok
