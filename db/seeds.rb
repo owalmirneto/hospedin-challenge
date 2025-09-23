@@ -8,5 +8,9 @@ ActiveRecord::Base.transaction do
   Product.motor.create!(name: "Motor de Reservas")
   Product.channel.create!(name: "Gestor de Canais")
 
+  puts "* Create customers"
+  Customer.create!(name: "Walmir Neto", email_address: "walmir@walmir.dev")
+  Customer.create!(name: "Pedro Meneghetti", email_address: "pedro.meneghetti@hospedin.com")
+
   puts "✅ Seed finished successfully"
 end
