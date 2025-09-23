@@ -6,6 +6,7 @@ module Payments
 
     flow(
       Invoices::Find,
+      Payments::ChooseGatewayByInvoice,
       Payments::CreateByInvoice, # fake
       Payments::ProcessOnGateway # fake
     )

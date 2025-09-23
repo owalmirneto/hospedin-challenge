@@ -18,7 +18,8 @@ class Api::V1::PaymentStatusesController < ApplicationController
 
   def adapter
     case params[:gateway]
-    when "asaas" then Asaas::ProcessPayment
+    when "asaas" then Asaas::ProcessPayment # Fake
+    when "pagarme" then PagarMe::ProcessPayment # Fake
     else
       raise URI::InvalidURIError
     end
