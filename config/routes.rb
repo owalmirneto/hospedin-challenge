@@ -7,4 +7,19 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  #
+  namespace :api do
+    namespace :v1 do
+      resources :customers do
+        resources :subscriptions, only: [ :create, :show, :update, :destroy ] # fake
+        resources :invoices, only: [ :index, :show ] do # fake
+          resources :payments, only: [ :create ]
+        end
+      end
+
+      scope ":gateway" do
+        resources :payment_statuses, only: [ :create ] # webhook
+      end
+    end
+  end
 end
