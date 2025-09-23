@@ -1,24 +1,26 @@
-# README
+# Desafio técnico para a [Hospedin](https://hospedin.com)
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
 
-Things you may want to cover:
+## O desafio
 
-* Ruby version
+https://public.3.basecamp.com/p/zuYBGJGzxxwFKoxAf4jat9s1
 
-* System dependencies
+## Diagrama
 
-* Configuration
+![DER](docs/der.png)
 
-* Database creation
+## Vídeo de explicação
 
-* Database initialization
+[📹 Assista ao vídeo](docs/explaination.mp4)
 
-* How to run the test suite
+## Setup
 
-* Services (job queues, cache servers, search engines, etc.)
+```sh
+bin/setup
+```
 
-* Deployment instructions
+## Migration
 
-* ...
+```sh
+bin/rails db:prepare db:setup db:migrate db:seed
+```
