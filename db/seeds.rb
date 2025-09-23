@@ -43,6 +43,14 @@ ActiveRecord::Base.transaction do
     ]
   )
 
+  Subscription.create!(
+    customer: walmir,
+    payment: walmir.payments.first,
+    trial_start_at: Time.current,
+    start_at: rubi.trial_period_days.days.from_now,
+    expires_at: Plan::DEFAULT_PERIOD_DAYS.days.from_now
+  )
+
   Customer.create!(name: "Pedro Meneghetti", email_address: "pedro.meneghetti@hospedin.com")
 
   puts "✅ Seed finished successfully"
