@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_23_142207) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_23_150911) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -42,6 +42,18 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_23_142207) do
     t.index ["customer_id"], name: "index_invoices_on_customer_id"
   end
 
+  create_table "payments", force: :cascade do |t|
+    t.bigint "invoice_id", null: false
+    t.integer "status", default: 0, null: false
+    t.integer "gateway", default: 0, null: false
+    t.integer "total_amount_cents"
+    t.string "gateway_payment_id"
+    t.jsonb "gateway_payload", default: {}
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["invoice_id"], name: "index_payments_on_invoice_id"
+  end
+
   create_table "plans", force: :cascade do |t|
     t.string "name", null: false
     t.integer "rooms"
@@ -61,4 +73,5 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_23_142207) do
 
   add_foreign_key "invoice_items", "invoices"
   add_foreign_key "invoices", "customers"
+  add_foreign_key "payments", "invoices"
 end

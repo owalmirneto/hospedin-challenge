@@ -24,10 +24,15 @@ ActiveRecord::Base.transaction do
   puts "* Create customers"
   walmir = Customer.create!(name: "Walmir Neto", email_address: "walmir@walmir.dev")
   walmir.invoices.pending.create!(
-      items_attributes: [
+    items_attributes: [
       { itemable: rubi, price_cents: rubi.price_cents },
       { itemable: plus, price_cents: plus.price_cents },
       { itemable: financeiro, price_cents: financeiro.price_cents }
+    ],
+    payments_attributes: [
+      {
+        total_amount_cents: rubi.price_cents + plus.price_cents + financeiro.price_cents
+      }
     ]
   )
 
