@@ -1,4 +1,4 @@
-class Api::V1::InvoicesController < ApplicationController
+class Api::V1::PaymentsController < ApplicationController
   def create
     ucase = Payments::CreateByInvoiceFlow.call(adapter:, id: params[:id])
 
